@@ -66,4 +66,26 @@ Next, each card is documented by its suit and value. based on the number of simi
 
 The "cardIndexes" array is sorted and run through a loop to see if any cards are in incremental order. Based on the gameStep, this will determine wether or not a player stays in the game or folds.
 
-Pairs are determined if the "valueArr" has a number higher than one within the array values. If so, the card with the pair is determined by it's index number within the array, which is mapped identically with "cardHeirarchy."
+Pairs are determined if the "valueArr" has a number higher than one within the array values. If so, the card with the pair is determined by it's index number within the array, which is mapped identically with "cardHeirarchy."Then I will be updating the "cardsInvolved" string with any pairs the loop comes across. The best hand is update by numeric value by updating the "compareCards" index/player id / player iteration number."HighCardMessage = ""; will be a string utilized if the player only has a high card and no better hand. "(iteration === 0) " is me. This will update the DOM explaining what hand I, the user, has. This :  "if (iteration !== 0 && gameStep === 4) {" waits until gameStep 4, the last step of the game, to determine what the other players have. 
+"*player cannot have 3 pair. Get rid of lowest pair here*/. it will mess up the wining hand, so if the player has 3 pair, they are only allowed 2, so I negate the pair worth the least amount.
+
+        let winningHand = Math.max(...resultList);//finds the best hand based on the highest number within the "resultList" array.
+        let winningCard;
+        if (getOccurrence(resultList, winningHand) === 1) {/
+            topHand = resultList.indexOf(winningHand);/*WINNING HAND!*/
+        } else {/*IF 2 players have winning hand, go through the "resultList" and determine who has the winning hand. With the same indexes we find, if the player does not have the winning hand, we turn their highest card to a negative number so their cards do not interrupt the winning player card comparison.
+
+ let highCardCount = 0;  /*FIRST ROUND*/ will determine if the computer wants to stay in after the first round. Then /*determine if the first round has match suit*/
+
+if (stepPlayed === false/*makes sure the game is not repeating a step*/ && activePlayers.indexOf(iteration) !== -1/*only evaluates players that have not folded*/) {
+
+gameStep 1 players determin if they want to bet or not:
+ (resultList[iteration] >= 1/*If they have a pair or better*/ 
+|| connectedTwo === true /*two cards in incremental order*/
+|| highCardCount > 1 /*player has a high card*/
+|| firstRoundSuited === true /*player has suited pair*/
+|| valueArr[12] > 0) {/*player has an ace*/
+
+
+
+
