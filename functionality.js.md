@@ -1,0 +1,65 @@
+Description of functionality:
+
+First things first. Declare all global game variables.
+These variables are referenced throughout the game in order to explain to the browser which hand is worth more than the next and the cards are placed into a hierarchy which leads the browser into the ability. to compare cards based on their index number. just like the hand hierarchy. 
+
+const playersHands = [player0Obj, player1Obj, player2Obj, player3Obj];
+The player objects will be storing each players 2 personal cards through each hand. They will be compared against each other and evaluated through game functionality.
+
+let resultList = [0, 0, 0, 0];//These variables will be storing the players best hands.
+
+let compareCards = [0, 0, 0, 0];//Shows players highest cards. These get turned to a negative number if the player does not obtain the winning hand. This way they do not win a card comparison if there is a tie.
+
+let activePlayers = [0, 1, 2, 3];//our players are represented here. You would be player 0. When a player folds they are removed from this list so the "evaluate" function ignores them through the remainder of the game.
+
+let playerCardsInvolved = ""; //Descriptive text
+let playerHighCards = [0, 0, 0, 0];// saves the player high cards. Will be reduced to a negative number is the player at each particular index does not obtain a winning hand.
+
+
+```javascript
+function setPlayerMoney(passPlayerMoney) {
+```
+A function which is universal throughout all games. The player's money is updated within the DOM and saved to localStorage.
+
+```javascript
+function generate() {
+```
+Selects a random number within the "activeCards:" array. After each card is used, it is pushed into the "usedCards" array.
+
+```javascript
+function  getOccurrence() {
+```
+Finds how many time the same number is represented within an array. This will be utilized when more than one player has the same hand or the same high card.
+
+
+```javascript
+function   clear(action) {
+```
+Resets the DOM to guid the user onto the next game. Used a couple times through the game. the "action" argument determines if the user folded. if so some elements are hidden from the user.
+
+```javascript
+function   fold(action) {
+```
+Updates the DOM with the latest game details and fires off the "clear()" function.
+
+```javascript
+function   youWin(type) {
+```
+Determines if there is a tie. If so, the user is given half the money. Otherwise, the user gets all the pot and the DOM is reset for the next game.
+
+
+```javascript
+function  youLose(topHand) {
+```
+This function passes the argument 'topHand', which is the index/iteration number of the winning player. This players identity is revealed within this function while the users losing are subtracted. All DOM elements affiliated with this game ending are updated.
+
+```javascript
+function  removeActivePlyr(plyrID)  {
+```
+When a player folds this function is called. The active player index/player iteration ect is passed into this function in order to remove them from the activePlayers array. If the activePlayers array only has the user left (player 0). then the user wins and youWon() is called.
+
+```javascript
+function evaluateHand(iteration, gameStep) {
+```
+
+This is the meat of the game where iteration represents each player individually. The game is divided into 4 steps ("pre flop", "flop", "turn", "river") which gameStep will determine which section of the "evaluateHand" will be utilized. First each hand is evaluated and its results are stored for comparison individually. "cardsArr" breaks down each plays hand by card. Depending on which "gameStep" the game is on determines which version of "cardsArr" will be used. The first gameStep the player only have their 2 personal cards. Later gameSteps include community card the players share.
