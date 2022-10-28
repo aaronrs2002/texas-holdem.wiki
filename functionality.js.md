@@ -61,5 +61,9 @@ When a player folds this function is called. The active player index/player iter
 ```javascript
 function evaluateHand(iteration, gameStep) {
 ```
-
 This is the meat of the game where iteration represents each player individually. The game is divided into 4 steps ("pre flop", "flop", "turn", "river") which gameStep will determine which section of the "evaluateHand" will be utilized. First each hand is evaluated and its results are stored for comparison individually. "cardsArr" breaks down each plays hand by card. Depending on which "gameStep" the game is on determines which version of "cardsArr" will be used. The first gameStep the player only have their 2 personal cards. Later gameSteps include community card the players share.
+Next, each card is documented by its suit and value. based on the number of similar suits, the flush may be determined right away. Aces will be represented as 12 and as -1 to prepare for the players who have a straight from ace to five, or a ten to ace.
+
+The "cardIndexes" array is sorted and run through a loop to see if any cards are in incremental order. Based on the gameStep, this will determine wether or not a player stays in the game or folds.
+
+Pairs are determined if the "valueArr" has a number higher than one within the array values. If so, the card with the pair is determined by it's index number within the array, which is mapped identically with "cardHeirarchy."
