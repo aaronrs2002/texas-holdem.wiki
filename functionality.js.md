@@ -123,5 +123,38 @@ Then, the same step from before is done. If any players placed a bet, any player
 Once the evaluation is on the last player/iteration and the last gameStep, the topHand is announced, which is the player id that had the best hand. youWin() or youLose() shall be fired here. Next, each players original cards are written out for the user to see what they were up against and the DOM is updated.
 
 
+```javascript
+function   match(checked) {
+```
+
+- Prevent buttons from being clicked again
+
+- bring the user to the top of the page
+
+-each time match is fired "gameStep" is incremented up one time. If the user did not check and they are matching the bet, the "monetaryVal" is determined by gameStep and applied accordingly to the players balance and the DOM is updated. If they do check, the DOM must still be updated. 
+
+gameStep 2 /*the flop*/ Selects a random number with "genNumber" from the list of activeCards three times and creates the community cards for all players to share.  (while (communityCards.length < 3) {). Otherwise the community cards get one added for the "turn" and the "river."
+
+Next we fire off "evaluateHand(activePlayers[i], gameStep);" strictly with the players that are still in the game.
+
+```javascript
+function   deal() {
+```
+
+Resets all variables to their original state except the players balance. All DOM elements are reset to prepare for the next game.
+
+
+```javascript
+ function generatePlayer(iteration) {
+```
+
+generatePlayer() is the only nested function within the application. This generates 2 random number from the activeCard list for each player. The players card objects are updated with the selected cards and pushed to "playersCards"  and "usedCards" array accordingly. the DOM is updated with the new card details. generatePlayer(iteration) is fired off 4 times in a loop. One time per player while each player is assign their new card info:
+DOM is updated:
+document.getElementById(playerIds[iteration]).innerHTML = playerCardsHTML;
+
+playerObject is assigned the keys "suit" and "value" and their values.
+playersHands[iteration] = handObj;
+
+evaluateHand(iteration, 1); is fired passing the player id(iteration0 and the gameStep of 1.
 
 
