@@ -79,12 +79,48 @@ Pairs are determined if the "valueArr" has a number higher than one within the a
 
 if (stepPlayed === false/*makes sure the game is not repeating a step*/ && activePlayers.indexOf(iteration) !== -1/*only evaluates players that have not folded*/) {
 
-gameStep 1 players determin if they want to bet or not:
+gameStep 1 players determine if they want to bet or not:
+
  (resultList[iteration] >= 1/*If they have a pair or better*/ 
+
 || connectedTwo === true /*two cards in incremental order*/
 || highCardCount > 1 /*player has a high card*/
+
 || firstRoundSuited === true /*player has suited pair*/
+
 || valueArr[12] > 0) {/*player has an ace*/
+------------------------------------------------------------------------
+
+
+
+Upon the last iteration the javascript finds out if any player placed a bet. if so, any players that checked are automatically folded.
+
+This same process happens for gameStep 2 and 3. However, the circumstances in which they bet are different based on the gameStep.
+
+
+gameStep 2 the players will stay in if:
+
+  if (resultList[iteration] >= 1 /*has a pair or better 
+&& valueArr[12] > 0/*has an ace (should be or ||) I WILL NEED TO REVIEW THIS*/) {
+
+More conditions that determine if the player bets.
+if (connectedThree === true 
+|| highCardCount > 1 
+|| firstRoundSuited === true)
+
+------------------------------------------------------------------------------
+
+gameStep 3 conditions wether a player bets or not:
+
+if (connectedThree === true 
+|| connectedFour > 1 
+|| threeSuited === true 
+|| fourSuited === true
+
+Then, the same step from before is done. If any players placed a bet, any player that checks automatically folds.
+
+
+Once the evaluation is on the last player/iteration and the last gameStep, the topHand is announced, which is the player id that had the best hand. youWin() or youLose() shall be fired here. Next, each players original cards are written out for the user to see what they were up against and the DOM is updated.
 
 
 
